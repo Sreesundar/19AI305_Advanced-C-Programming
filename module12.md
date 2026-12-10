@@ -1,3 +1,5 @@
+
+
 EXP NO 26: C PROGRAM TO DISPLAY STACK ELEMENTS USING LINKED LIST.
 Aim:
 To write a C program to display stack elements using linked list.
@@ -10,77 +12,31 @@ Algorithm:
 5.	Use a while loop to traverse the linked list:
 6.	Print the data of the current node.
 7.	Move to the next node using the next pointer.
-
-
  
 Program:
-```
 
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node
-{
-    int data;
-    struct Node *next;
-};
-
-struct Node *head = NULL;
-
-void display()
-{
-    struct Node *p = head;
-
-    if(p == NULL)
+~~~
+struct Node   
+{  
+float data;  
+struct Node *next;  
+}*head;  
+void display()  
+{ 
+    struct Node *current=head;
+    while(current!=NULL)
     {
-        printf("Stack is empty");
-        return;
-    }
-
-    printf("Stack elements are:\n");
-
-    while(p != NULL)
-    {
-        printf("%d\n", p->data);
-        p = p->next;
+        printf("%.2f\n",current->data);
+        current=current->next;
     }
 }
+~~~
 
-int main()
-{
-    struct Node *a, *b, *c;
-
-    a = malloc(sizeof(struct Node));
-    b = malloc(sizeof(struct Node));
-    c = malloc(sizeof(struct Node));
-
-    a->data = 10;
-    a->next = b;
-
-    b->data = 20;
-    b->next = c;
-
-    c->data = 30;
-    c->next = NULL;
-
-    head = c;
-    c->next = b;
-    b->next = a;
-    a->next = NULL;
-
-    display();
-
-    free(a);
-    free(b);
-    free(c);
-
-    return 0;
-}
-
-```
 Output:
 
-<img width="1167" height="551" alt="image" src="https://github.com/user-attachments/assets/2b4db469-4049-43d4-8c1f-b58d4c15923c" />
+<img width="424" height="469" alt="725393484-9c4a9d87-e0ad-443e-ac66-a65e2ccae7b0" src="https://github.com/user-attachments/assets/3ac2fdd7-8600-44ba-bdc4-296fd4279614" />
+
+
 
 Result:
 Thus, the program to display stack elements using linked list is verified successfully. 
@@ -99,86 +55,32 @@ Algorithm:
 4.	Set head to point to the next node in the stack.
  
 Program:
-```
 
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node
-{
-    int data;
-    struct Node *next;
-};
-
-struct Node *head = NULL;
-
-void push(int value)
-{
-    struct Node *p = malloc(sizeof(struct Node));
-
-    if(p == NULL)
-        return;
-
-    p->data = value;
-    p->next = head;
-    head = p;
-}
-
-void pop()
-{
-    struct Node *temp;
-
-    if(head == NULL)
+~~~
+struct Node   
+{  
+float data;  
+struct Node *next;  
+}*head;  
+void pop()  
+{ 
+    if(head!=0)
     {
-        printf("Stack is empty");
+        head=head->next;
     }
     else
     {
-        temp = head;
-
-        printf("Popped element: %d\n", head->data);
-
-        head = head->next;
-
-        free(temp);
+        printf("stack is empty");
     }
 }
-
-void display()
-{
-    struct Node *p = head;
-
-    printf("Stack elements: ");
-
-    while(p != NULL)
-    {
-        printf("%d ", p->data);
-        p = p->next;
-    }
-}
-
-int main()
-{
-    push(10);
-    push(20);
-    push(30);
-
-    printf("Before pop:\n");
-    display();
-
-    printf("\n");
-
-    pop();
-
-    printf("After pop:\n");
-    display();
-
-    return 0;
-}
-```
+~~~
 
 Output:
-<img width="1286" height="467" alt="image" src="https://github.com/user-attachments/assets/a63e4061-390d-49b0-b184-e157969afebf" />
+
+<img width="1059" height="599" alt="725394084-045406eb-38a0-4cb6-a8d0-ae89cde9d50d" src="https://github.com/user-attachments/assets/c30a1600-b2f9-4274-b79c-180817fc6b69" />
+
+
+
 
 
 Result:
@@ -196,71 +98,35 @@ Algorithm:
 5.	End the display function.
  
 Program:
-```
 
-#include <stdio.h>
-#include <stdlib.h>
-
+~~~
 struct Node
 {
-    int data;
-    struct Node *next;
-};
-
-struct Node *front = NULL;
-struct Node *rear = NULL;
-
+   int data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
 void display()
 {
-    struct Node *p = front;
-
-    if(front == NULL)
-    {
-        printf("Queue is empty");
-        return;
-    }
-
-    printf("Queue elements are:\n");
-
-    while(p != NULL)
-    {
-        printf("%d\n", p->data);
-        p = p->next;
-    }
-}
-
-int main()
+ struct Node *current=front;
+ if(current==NULL)
+ {
+     printf("queue is empty");
+ }
+ else
+ {
+ printf("queue elements:\n");
+ while(current!=NULL)
 {
-    struct Node *a, *b, *c;
-
-    a = malloc(sizeof(struct Node));
-    b = malloc(sizeof(struct Node));
-    c = malloc(sizeof(struct Node));
-
-    a->data = 10;
-    a->next = b;
-
-    b->data = 20;
-    b->next = c;
-
-    c->data = 30;
-    c->next = NULL;
-
-    front = a;
-    rear = c;
-
-    display();
-
-    free(a);
-    free(b);
-    free(c);
-
-    return 0;
+    
+   printf("%c\n",current->data);
+   current=current->next;
 }
-```
-
+}
+}
+~~~
 Output:
-<img width="1092" height="535" alt="image" src="https://github.com/user-attachments/assets/07e27d74-a9ec-4b68-bd96-509e630889d6" />
+
+<img width="544" height="524" alt="725394556-f6774d68-ba46-4396-8e6f-f398c341a4c0" src="https://github.com/user-attachments/assets/8558cf4a-ac41-45b1-82fc-69c28fd2e36b" />
 
 
 Result:
@@ -282,74 +148,34 @@ Algorithm:
 6.	End of Enqueue Operation
  
 Program:
-```
-
-#include <stdio.h>
-#include <stdlib.h>
-
+~~~
 struct Node
 {
-    int data;
-    struct Node *next;
-};
-
-struct Node *front = NULL;
-struct Node *rear = NULL;
-
-void enqueue(int value)
+   int data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
+void enqueue(int data)
 {
-    struct Node *p;
+    struct Node *current = (struct Node*)malloc(sizeof(struct Node));
+    current->data = data;
+    current->next = NULL;
 
-    p = malloc(sizeof(struct Node));
-
-    if(p == NULL)
+    if (front == NULL)
     {
-        printf("Memory allocation failed");
-        return;
-    }
-
-    p->data = value;
-    p->next = NULL;
-
-    if(front == NULL)
-    {
-        front = rear = p;
+        front = rear = current;
     }
     else
     {
-        rear->next = p;
-        rear = p;
+        rear->next = current;
+        rear = current;
     }
 }
+~~~
 
-void display()
-{
-    struct Node *temp = front;
-
-    printf("Queue elements: ");
-
-    while(temp != NULL)
-    {
-        printf("%d ", temp->data);
-        temp = temp->next;
-    }
-}
-
-int main()
-{
-    enqueue(10);
-    enqueue(20);
-    enqueue(30);
-
-    display();
-
-    return 0;
-}
-
-```
 
 Output:
-<img width="1242" height="517" alt="image" src="https://github.com/user-attachments/assets/56e81f2d-c9d3-42b9-907a-1fd915028044" />
+<img width="542" height="518" alt="725395083-c130f694-0a83-4136-b355-59ccb7b8a8e5" src="https://github.com/user-attachments/assets/41ab59cf-95a7-4932-9274-e98793b3d093" />
+
 
 
 Result:
@@ -372,77 +198,29 @@ o	If the queue is empty (i.e., the front pointer is NULL), return an error or a 
 o	If the queue is not empty, return the data stored in the front node of the linked list (i.e., the element at the head of the queue).
 
 Program:
-```
 
-#include <stdio.h>
-#include <stdlib.h>
-
+~~~
 struct Node
 {
-    int data;
-    struct Node *next;
-};
-
-struct Node *front = NULL;
-
-void enqueue(int value)
+   float data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
+void peek()
 {
-    struct Node *p, *temp;
-
-    p = malloc(sizeof(struct Node));
-
-    if(p == NULL)
-        return;
-
-    p->data = value;
-    p->next = NULL;
-
-    if(front == NULL)
+    if(front==NULL)
     {
-        front = p;
+        printf("queue is empty");
     }
     else
     {
-        temp = front;
-
-        while(temp->next != NULL)
-            temp = temp->next;
-
-        temp->next = p;
+        printf("%.2f",front->data);
     }
 }
-
-int peek()
-{
-    if(front == NULL)
-    {
-        printf("Queue is empty\n");
-        return -1;
-    }
-
-    return front->data;
-}
-
-int main()
-{
-    int result;
-
-    enqueue(10);
-    enqueue(20);
-    enqueue(30);
-
-    result = peek();
-
-    if(result != -1)
-        printf("Peek element = %d", result);
-
-    return 0;
-}
-```
+~~~
 
 Output:
 
-<img width="1152" height="597" alt="image" src="https://github.com/user-attachments/assets/a29dcc7d-ccaf-47a1-86ca-7300d74cb57e" />
+<img width="433" height="546" alt="725395973-7680167e-1c10-4879-9048-1d7915dfab88" src="https://github.com/user-attachments/assets/0c17432c-e265-4c4e-818d-c83c00f3ed29" />
 
 
 
