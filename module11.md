@@ -1,3 +1,5 @@
+
+
 EXP NO:21 C PROGRAM TO CREATE A FUNCTION TO FIND THE GREATEST NUMBER
 Aim:
 To write a C program to create a function to find the greatest number
@@ -10,38 +12,36 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-```
-
+~~~
 #include <stdio.h>
-
 int max_of_four(int a, int b, int c, int d)
 {
-    if(a >= b && a >= c && a >= d)
-        return a;
-    else if(b >= a && b >= c && b >= d)
-        return b;
-    else if(c >= a && c >= b && c >= d)
-        return c;
-    else
-        return d;
+    int max=a;
+    if(b>max)
+    {
+        max=b;
+    }
+    else if(c>max)
+    {
+        max=c;
+    }
+    else if(d>max)
+    {
+        max=d;
+    }
+    return max;
 }
-
 int main()
 {
-    int n1, n2, n3, n4, greater;
-
-    printf("Enter four numbers: ");
-    scanf("%d %d %d %d", &n1, &n2, &n3, &n4);
-
-    greater = max_of_four(n1, n2, n3, n4);
-
-    printf("Greatest number = %d", greater);
-
+    int a,b,c,d;
+    scanf("%d%d%d%d",&a,&b,&c,&d);
+    printf("%d",max_of_four(a,b,c,d));
     return 0;
 }
-```
+~~~
+
 Output:
-<img width="1322" height="556" alt="image" src="https://github.com/user-attachments/assets/13154804-8114-4137-92a3-6a04f6f32639" />
+<img width="272" height="269" alt="725388922-c7c18d78-6c8d-46d4-8f7b-07fc15d4a6af" src="https://github.com/user-attachments/assets/e12394f1-1d40-4e94-9a73-8153ee5ea613" />
 
 
 Result:
@@ -63,48 +63,46 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-```
-
+~~~
 #include <stdio.h>
-
-void calculate_the_max(int n, int k)
+void calculate_the_maximum(int n,int k)
 {
-    int i, j;
-    int a = 0, o = 0, x = 0;
-
-    for(i = 1; i <= n; i++)
+    int max_and=0,max_or=0,max_xor=0;
+    for(int i=1;i<=n;i++)
     {
-        for(j = i + 1; j <= n; j++)
+        for(int j=i+1;j<=n;j++)
         {
-            if((i & j) < k && (i & j) > a)
-                a = i & j;
-
-            if((i | j) < k && (i | j) > o)
-                o = i | j;
-
-            if((i ^ j) < k && (i ^ j) > x)
-                x = i ^ j;
+            int and_res=i&j;
+            int or_res=i|j;
+            int xor_res=i^j;
+            
+            if(and_res<k && and_res>max_and)
+            {
+                max_and=and_res;
+            }
+            if(or_res<k && or_res>max_or)
+            {
+                max_or=or_res;
+            }
+            if(xor_res<k && xor_res>max_xor)
+            {
+                max_xor=xor_res;
+            }
         }
+        
     }
-
-    printf("%d\n%d\n%d\n", a, o, x);
+    printf("%d\n%d\n%d",max_and,max_or,max_xor);
 }
-
 int main()
 {
-    int n, k;
-
-    printf("Enter n and k: ");
-    scanf("%d %d", &n, &k);
-
-    calculate_the_max(n, k);
-
+    int n,k;
+    scanf("%d%d",&n,&k);
+    calculate_the_maximum(n,k);
     return 0;
 }
-```
-
+~~~
 Output:
-<img width="1162" height="532" alt="image" src="https://github.com/user-attachments/assets/e7198a61-c0ef-4e06-bfb0-0a6584d6ac15" />
+<img width="274" height="307" alt="725389912-1005a9c3-905c-458b-a66c-ead82a9bd760" src="https://github.com/user-attachments/assets/b6f694fb-4ae6-4d98-806b-cb687f9d0da1" />
 
 
 Result:
@@ -125,53 +123,52 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-```
-#include <stdio.h>
-
+~~~
+#include<stdio.h>
+#define MAX_BOOKS_PER_SHELF 100
 int main()
 {
-    int noshel, noque;
-    int shelarr[100][100] = {0};
-    int nobookarr[100] = {0};
-    int type, x, y, z, i;
-
-    printf("Enter number of shelves: ");
-    scanf("%d", &noshel);
-
-    printf("Enter number of queries: ");
-    scanf("%d", &noque);
-
-    for(i = 0; i < noque; i++)
+    int n,m;
+    scanf("%d%d",&n,&m);
+    int shelfs[n][100];
+    int shelf_size[n];
+    for(int i=0;i<n;i++)
     {
-        printf("Enter query type: ");
-        scanf("%d", &type);
-
-        if(type == 1)
+        shelf_size[i]=0;
+    }
+    for(int i=0;i<m;i++)
+    {
+        int query;
+        scanf("%d",&query);
+        if(query==1)
         {
-            scanf("%d %d", &x, &y);
-
-            shelarr[x][nobookarr[x]] = y;
-            nobookarr[x]++;
+            int x,y;
+            scanf("%d%d",&x,&y);
+            shelfs[x][shelf_size[x]]=y;
+            shelf_size[x]++;
         }
-        else if(type == 2)
+        else if(query==2)
         {
-            scanf("%d", &x);
+            int x,y;
 
-            printf("%d\n", nobookarr[x]);
+      scanf("%d%d",&x,&y);
+            printf("%d\n",shelfs[x][y]);
         }
-        else if(type == 3)
+        else if (query==3)
         {
-            scanf("%d %d", &x, &y);
-
-            printf("%d\n", shelarr[x][y]);
+            int x;
+            scanf("%d",&x);
+            printf("%d\n",shelf_size[x]);
         }
     }
-
     return 0;
 }
-```
+
+~~~
+
+
 Output:
-<img width="1537" height="370" alt="image" src="https://github.com/user-attachments/assets/fdd8038a-a9b5-496d-85b0-5d426db058ba" />
+<img width="276" height="223" alt="725390478-3ec70567-a5a7-4dd7-adb3-8232918b0001" src="https://github.com/user-attachments/assets/261197e7-804c-4026-a666-91317e827efe" />
 
 
 
@@ -196,35 +193,31 @@ Algorithm:
 
 
 Program:
-```
-
-#include <stdio.h>
-
+~~~
+#include<stdio.h>
 int main()
 {
-    int n, i, sum = 0;
-    int a[100];
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter array elements:\n");
-
-    for(i = 0; i < n; i++)
+    int n;
+    scanf("%d",&n);
+    int arr[n];
+    int sum=0;
+    for(int i=0;i<n;i++)
     {
-        scanf("%d", &a[i]);
-        sum = sum + a[i];
+        scanf("%d",&arr[i]);
+        sum+=arr[i];
     }
-
-    printf("Sum of array elements = %d", sum);
-
-    return 0;
+    printf("%d",sum);
+    
+    
 }
-
-```
+~~~
 
 Output:
-<img width="1295" height="537" alt="image" src="https://github.com/user-attachments/assets/9a84d84f-a09f-4ab0-8cdd-68d7df2b5102" />
+<img width="740" height="218" alt="725391309-b15566a5-bf60-4c28-a33b-294bee1aa11d" src="https://github.com/user-attachments/assets/d16aa634-a802-4109-a0f9-3af30c4933bf" />
+
+
+ 
+
 
 Result:
 Thus, the program prints the sum of the integers in the array is verified successfully.
@@ -252,45 +245,29 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-```
-
-#include <stdio.h>
-#include <ctype.h>
-
+~~~
+#include<stdio.h>
+#include<string.h>
 int main()
 {
-    char str[200];
-    int i, count = 0;
-    int inWord = 0;
-
-    printf("Enter a sentence: ");
-    fgets(str, sizeof(str), stdin);
-
-    for(i = 0; str[i] != '\0'; i++)
-    {
-        if(!isspace((unsigned char)str[i]))
-        {
-            if(inWord == 0)
-            {
-                count++;
-                inWord = 1;
-            }
-        }
-        else
-        {
-            inWord = 0;
-        }
-    }
-
-    printf("Number of words = %d", count);
-
+    char str[100];
+    fgets(str,sizeof(str),stdin);
+    int len=sizeof(str);
+    int count=1;
+     for(int i=0;i<len-1;i++){
+         if(str[i]==' ')
+         count++;
+         
+     }
+     printf("Total number of words in the string is :%d",count);
     return 0;
 }
-
-```
+~~~
 
 Output:
-<img width="1325" height="520" alt="image" src="https://github.com/user-attachments/assets/02806957-4092-4903-93ca-9d53b74a0f03" />
+<img width="945" height="175" alt="725391817-53f36d36-430d-4520-b94e-aaeb497d9b82" src="https://github.com/user-attachments/assets/0a015061-a0b5-4c73-a71b-0cb337bc318c" />
+
+
 
 
 Result:
